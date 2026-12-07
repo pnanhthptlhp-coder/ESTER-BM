@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry AI Master - Kiểm tra Ester - Lipid</title>
+<style>
+:root{--navy:#12345a;--blue:#2563eb;--teal:#0f766e;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#dbe3ef;--good:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#102c4d,#1d5684);color:white;padding:28px 18px}
+.wrap{max-width:980px;margin:auto}.brand{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;opacity:.85;font-weight:bold}
+h1{margin:7px 0 3px;font-size:clamp(25px,4vw,36px)}header p{margin:0;color:#dceafa}
+main{padding:22px 14px 50px}.panel,.question{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px;box-shadow:0 4px 16px #102c4d0a}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-weight:700;margin-bottom:5px}
+input[type=text],input[type=number],textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:11px;font:inherit;background:white}
+input:focus,textarea:focus{outline:2px solid #93c5fd;border-color:var(--blue)}
+.instructions{color:var(--muted);font-size:14px}.section-title{color:var(--navy);font-size:20px;margin:26px 0 12px}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.qtitle{font-weight:700}.pts{white-space:nowrap;color:var(--muted);font-size:13px}
+.options{display:grid;gap:8px;margin-top:12px}.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:9px;cursor:pointer}.option:hover{background:#f8fbff}
+.option input{margin-top:5px;accent-color:var(--blue)}.tfgrid{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;margin-top:12px}.tfrow{padding:9px 0;border-bottom:1px solid #edf1f6}.tfchoices{display:flex;gap:14px}
+.short{margin-top:12px}.short label{display:block;font-weight:600;margin:8px 0 4px}
+button{border:0;border-radius:9px;padding:12px 17px;font-weight:700;font-size:15px;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#e8eef7;color:var(--navy)}.danger{background:#fee2e2;color:#991b1b}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.timer{font-size:20px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.sticky{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:9px 14px}
+.sticky .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.result{display:none}.score{font-size:30px;font-weight:800;color:var(--navy)}.good{color:var(--good)}.bad{color:var(--bad)}
+.feedback{padding:10px 12px;border-radius:8px;margin:8px 0;background:#f1f5f9}.correct{background:#dcfce7}.incorrect{background:#fee2e2}
+.small{font-size:13px;color:var(--muted)}.tag{display:inline-block;background:#e0ecff;color:#1e40af;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:600px){.meta{grid-template-columns:1fr}.panel,.question{padding:15px}.tfgrid{grid-template-columns:1fr}.tfchoices{padding-bottom:8px}}
+@media print{body{background:white}.sticky,.actions,button{display:none!important}.panel,.question{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">Chemistry AI Master · Bài kiểm tra trực tuyến</div>
+<h1>ĐỀ KIỂM TRA: ESTER – LIPID</h1>
+<p>Hóa học 12 · Bộ sách Kết nối tri thức với cuộc sống · Thời gian 45 phút · Thang điểm 10</p>
+</div></header>
+<div class="sticky"><div class="wrap"><div><strong>Thời gian còn lại</strong><div class="timer" id="timer">45:00</div></div><div class="small" id="progress">Đã trả lời: 0/25 lệnh hỏi</div></div></div>
+<main class="wrap">
+<section class="panel">
+<h2 style="margin-top:0">Thông tin học sinh</h2>
+<div class="meta">
+<div class="field"><label for="student">Họ và tên</label><input id="student" type="text" placeholder="Nhập họ và tên"></div>
+<div class="field"><label for="className">Lớp</label><input id="className" type="text" placeholder="Ví dụ: 12A1"></div>
+</div>
+<p class="instructions">Học sinh điền thông tin trước khi làm bài. Bài làm được chấm tự động đối với trắc nghiệm và các đáp án ngắn có quy tắc xác định. Câu giải thích cuối bài cần giáo viên xem xét nội dung để chấm chính xác.</p>
+</section>
+
+<h2 class="section-title">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN <span class="tag">12 câu · 3,0 điểm</span></h2>
+<div id="mc"></div>
+<h2 class="section-title">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI <span class="tag">8 ý · 2,0 điểm</span></h2>
+<div id="tf"></div>
+<h2 class="section-title">PHẦN III. TRẢ LỜI NGẮN <span class="tag">5 câu · 5,0 điểm</span></h2>
+<div id="shorts"></div>
+
+<section class="panel">
+<h2 style="margin-top:0">Nộp bài</h2>
+<p class="instructions">Sau khi nộp, hệ thống hiển thị điểm tự động và đáp án. Câu 5 phần III được ghi nhận để giáo viên chấm theo rubric, không tự động kết luận đúng/sai chỉ bằng từ khóa.</p>
+<div class="actions"><button class="primary" id="submitBtn">Nộp bài và xem kết quả</button><button class="secondary" id="saveBtn">Tải bài làm (.json)</button><button class="secondary" onclick="window.print()">In đề</button></div>
+<div id="result" class="result" aria-live="polite"></div>
+</section>
+</main>
+<footer>Chemistry AI Master · Bản thử nghiệm HTML độc lập · Không gửi dữ liệu lên máy chủ</footer>
+<script>
+const mc = [
+["Ester là hợp chất hữu cơ có đặc điểm cấu tạo nào sau đây?",["Có nhóm chức –COOH trong phân tử.","Có nhóm chức –COO– liên kết với hai gốc hydrocarbon.","Có nhóm chức –COO–, trong đó gốc liên kết với oxygen có thể là gốc hydrocarbon.","Có nhóm chức –OH liên kết trực tiếp với nguyên tử carbon no."],2,"Cấu tạo ester."],
+["Công thức cấu tạo thu gọn của ethyl acetate (ethyl ethanoate) là",["CH₃COOCH₃.","CH₃COOC₂H₅.","C₂H₅COOCH₃.","HCOOC₂H₅."],1,"Danh pháp và công thức ester."],
+["Số đồng phân ester no, đơn chức, mạch hở có công thức phân tử C₄H₈O₂ là",["2.","3.","4.","5."],2,"Đồng phân ester."],
+["Tên gọi của ester HCOOCH₂CH₃ là",["Methyl methanoate.","Ethyl methanoate.","Ethyl ethanoate.","Methyl ethanoate."],1,"Danh pháp ester."],
+["Nhận xét nào sau đây đúng về tính chất vật lí của ester?",["Ester luôn tan tốt trong nước.","Ester thường có nhiệt độ sôi cao hơn carboxylic acid có phân tử khối tương đương.","Một số ester phân tử nhỏ tan được trong nước; độ tan thường giảm khi phân tử tăng kích thước.","Tất cả ester đều không có mùi."],2,"Tính chất vật lí."],
+["Phản ứng điều chế ethyl acetate từ ethanol và acetic acid có phương trình là",["CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O.","CH₃COOH + C₂H₅OH → CH₃COONa + H₂O.","CH₃COOH + C₂H₅OH → CH₃CHO + H₂O.","CH₃COOH + C₂H₅OH → C₂H₅COOH + H₂O."],0,"Điều chế ester."],
+["Khi thủy phân ethyl acetate trong môi trường acid, sản phẩm hữu cơ thu được là",["Ethanol và acetic acid.","Methanol và acetic acid.","Ethanol và sodium acetate.","Ethanol và carbon dioxide."],0,"Thủy phân ester."],
+["Thủy phân hoàn toàn ethyl acetate trong dung dịch NaOH dư, đun nóng, thu được",["CH₃COOH và C₂H₅OH.","CH₃COONa và C₂H₅OH.","CH₃OH và C₂H₅COONa.","CH₃COONa và C₂H₅ONa."],1,"Thủy phân trong môi trường kiềm."],
+["Chất béo là",["Hỗn hợp các carboxylic acid.","Triester của glycerol với các fatty acid.","Ester đơn chức của ethanol.","Hỗn hợp các hydrocarbon có phân tử khối lớn."],1,"Khái niệm chất béo."],
+["Khi hydrogen hóa chất béo lỏng có chứa nhiều gốc fatty acid không no, sản phẩm thường có",["Nhiệt độ nóng chảy giảm.","Số liên kết đôi C=C tăng.","Mức độ no tăng và nhiệt độ nóng chảy thường tăng.","Khối lượng phân tử giảm do tách hydrogen."],2,"Hydrogen hóa chất béo."],
+["Dầu, mỡ để lâu trong không khí xuất hiện mùi khó chịu chủ yếu liên quan đến",["Phản ứng oxi hóa các gốc fatty acid không no.","Phản ứng thủy phân hoàn toàn tạo glycerol.","Phản ứng cộng nước vào glycerol.","Phản ứng tạo ester mới."],0,"Oxi hóa chất béo."],
+["Phát biểu nào sau đây phù hợp về omega-3 và omega-6?",["Là các loại carbohydrate có vai trò cung cấp năng lượng.","Là các nhóm fatty acid không no cần thiết trong chế độ dinh dưỡng.","Là các ester đơn chức có công thức CₙH₂ₙO₂.","Là các acid béo no không chứa liên kết đôi."],1,"Omega-3 và omega-6."]
+];
+const tf = [
+["Xét phản ứng thủy phân ethyl acetate trong môi trường acid:",[
+["Phản ứng thủy phân ester trong môi trường acid là phản ứng thuận nghịch.",true],
+["Acid sulfuric có thể được sử dụng làm chất xúc tác cho phản ứng thủy phân ester trong môi trường acid.",true],
+["Khi tăng nhiệt độ, tốc độ phản ứng thủy phân luôn giảm.",false],
+["Thủy phân ethyl acetate trong môi trường NaOH dư, đun nóng, thu được sodium acetate và ethanol.",true]
+]],
+["Xét các tính chất và phản ứng của chất béo:",[
+["Chất béo là triester của glycerol với các fatty acid.",true],
+["Hydrogen hóa chất béo lỏng làm tăng số liên kết đôi C=C trong phân tử.",false],
+["Sự oxi hóa chất béo bởi oxygen không khí có thể gây hiện tượng ôi thiu.",true],
+["Phản ứng xà phòng hóa chất béo bằng NaOH tạo glycerol và muối sodium của các fatty acid.",true]
+]]
+];
+const shorts = [
+{title:"Câu 1. Viết công thức cấu tạo thu gọn và tên gọi theo danh pháp thay thế của bốn ester no, đơn chức, mạch hở có công thức phân tử C₄H₈O₂.",hint:"Nhập đủ 4 cặp công thức và tên gọi, mỗi ester một dòng.",type:"text",points:1},
+{title:"Câu 2. Thủy phân hoàn toàn 8,8 gam ethyl acetate bằng dung dịch NaOH dư, đun nóng. Tính khối lượng sodium acetate thu được (gam).",hint:"Nhập kết quả bằng số, có thể dùng dấu phẩy hoặc dấu chấm thập phân.",type:"number",points:1,answer:8.2,tol:0.02},
+{title:"Câu 3. Xà phòng hóa hoàn toàn 0,02 mol tristearin bằng NaOH dư. Tính khối lượng sodium stearate thu được (gam). Biết M = 306 g/mol.",hint:"Nhập kết quả bằng số.",type:"number",points:1,answer:18.36,tol:0.02},
+{title:"Câu 4. Một mẫu chứa 0,10 mol triolein tinh khiết. Mỗi phân tử triolein có 3 liên kết đôi C=C. Tính thể tích H₂ cần dùng ở điều kiện tiêu chuẩn, với thể tích mol khí 22,4 L/mol.",hint:"Nhập kết quả bằng lít.",type:"number",points:1,answer:6.72,tol:0.02},
+{title:"Câu 5. Trong thí nghiệm xà phòng hóa chất béo bằng NaOH, đun nóng, học sinh thêm dung dịch NaCl bão hòa. Hãy giải thích mục đích của thao tác này và nêu hiện tượng quan sát được.",hint:"Câu này cần giáo viên đọc và chấm theo ý: giảm độ tan/tách muối xà phòng (0,5 điểm); xà phòng tách thành lớp/kết tủa hoặc khối rắn mềm (0,5 điểm).",type:"textarea",points:1,manual:true}
+];
+const mcRoot=document.getElementById("mc"),tfRoot=document.getElementById("tf"),shortRoot=document.getElementById("shorts");
+mc.forEach((q,i)=>{let d=document.createElement("section");d.className="question";d.innerHTML=`<div class="qhead"><div class="qtitle">Câu ${i+1}. ${q[0]}</div><div class="pts">0,25 điểm</div></div><div class="options">${q[1].map((o,j)=>`<label class="option"><input type="radio" name="mc${i}" value="${j}"><span><b>${"ABCD"[j]}.</b> ${o}</span></label>`).join("")}</div>`;mcRoot.appendChild(d)});
+tf.forEach((q,i)=>{let d=document.createElement("section");d.className="question";d.innerHTML=`<div class="qtitle">Câu ${i+1}. ${q[0]}</div>${q[1].map((a,j)=>`<div class="tfgrid tfrow"><div>${"abcd"[j]}) ${a[0]}</div><div class="tfchoices"><label><input type="radio" name="tf${i}_${j}" value="true"> Đúng</label><label><input type="radio" name="tf${i}_${j}" value="false"> Sai</label></div></div>`).join("")}`;tfRoot.appendChild(d)});
+shorts.forEach((q,i)=>{let d=document.createElement("section");d.className="question";d.innerHTML=`<div class="qhead"><div class="qtitle">${q.title}</div><div class="pts">${q.points.toFixed(2).replace(".",",")} điểm</div></div><p class="instructions">${q.hint}</p><div class="short">${q.type==="textarea"?`<textarea id="short${i}" rows="5" placeholder="Trình bày câu trả lời..."></textarea>`:`<input id="short${i}" type="${q.type}" step="any" placeholder="${q.type==="number"?"Nhập kết quả":"Nhập công thức và tên gọi"}">`}</div>`;shortRoot.appendChild(d)});
+function answered(){let n=0;mc.forEach((q,i)=>{if(document.querySelector(`input[name="mc${i}"]:checked`))n++});tf.forEach((q,i)=>q[1].forEach((a,j)=>{if(document.querySelector(`input[name="tf${i}_${j}"]:checked`))n++}));shorts.forEach((q,i)=>{if(document.getElementById(`short${i}`).value.trim())n++});document.getElementById("progress").textContent=`Đã trả lời: ${n}/25 lệnh hỏi`}
+document.addEventListener("input",answered);document.addEventListener("change",answered);
+let remaining=45*60,submitted=false;const timerEl=document.getElementById("timer");const interval=setInterval(()=>{if(submitted)return;remaining--;let m=Math.floor(remaining/60),s=remaining%60;timerEl.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");if(remaining<=0){clearInterval(interval);submitExam(true)}},1000);
+function getData(){return {student:document.getElementById("student").value.trim(),className:document.getElementById("className").value.trim(),mc:mc.map((q,i)=>{let x=document.querySelector(`input[name="mc${i}"]:checked`);return x?Number(x.value):null}),tf:tf.map((q,i)=>q[1].map((a,j)=>{let x=document.querySelector(`input[name="tf${i}_${j}"]:checked`);return x?x.value==="true":null})),shorts:shorts.map((q,i)=>document.getElementById(`short${i}`).value.trim()),submittedAt:new Date().toISOString()}}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
+function submitExam(auto=false){if(submitted)return; if(!auto&&!document.getElementById("student").value.trim()){alert("Vui lòng nhập họ tên trước khi nộp bài.");document.getElementById("student").focus();return}submitted=true;clearInterval(interval);document.querySelectorAll("input,textarea").forEach(x=>x.disabled=true);let data=getData(),mcScore=0,tfScore=0,shortScore=0,manual=0,details=[];
+mc.forEach((q,i)=>{let ok=data.mc[i]===q[2];if(ok)mcScore+=.25;details.push({label:`Phần I - Câu ${i+1}`,ok,earned:ok?.25:0,max:.25,answer:"ABCD"[q[2]],explain:q[3]})});
+tf.forEach((q,i)=>q[1].forEach((a,j)=>{let ok=data.tf[i][j]===a[1];if(ok)tfScore+=.25;details.push({label:`Phần II - Câu ${i+1}${"abcd"[j]}`,ok,earned:ok?.25:0,max:.25,answer:a[1]?"Đúng":"Sai"})}));
+shorts.forEach((q,i)=>{let val=data.shorts[i],earned=0,ok=null;if(q.manual){manual=1;details.push({label:"Phần III - Câu 5",ok:null,earned:null,max:1,answer:"Giáo viên chấm theo rubric: mục đích tách muối xà phòng 0,5 điểm; hiện tượng tách lớp/kết tủa 0,5 điểm."})}else if(q.type==="number"){let num=Number(String(val).replace(",","."));ok=val!==""&&Number.isFinite(num)&&Math.abs(num-q.answer)<=q.tol;if(ok){earned=q.points;shortScore+=earned}details.push({label:`Phần III - Câu ${i+1}`,ok,earned,max:1,answer:String(q.answer),explain:"Chấp nhận sai số làm tròn trong phạm vi quy định."})}else{let required=[["hcooch2ch2ch3","propylmethanoate"],["hcoochch3ch3","propan2ylmethanoate"],["ch3cooch2ch3","ethylethanoate"],["ch3ch2cooch3","methylpropanoate"]];let n=required.filter(pair=>pair.some(x=>norm(val).includes(norm(x)))).length;earned=n*.25;shortScore+=earned;ok=n===4;details.push({label:"Phần III - Câu 1",ok,earned,max:1,answer:"4 ester: propyl methanoate; propan-2-yl methanoate; ethyl ethanoate; methyl propanoate.",explain:"Chấm tự động theo từ khóa; giáo viên nên kiểm tra lại công thức/tên gọi nếu có cách viết tương đương."})}});
+let autoScore=mcScore+tfScore+shortScore,total=autoScore;let result=document.getElementById("result");result.style.display="block";result.innerHTML=`<h2>Kết quả bài làm</h2><div class="score">${autoScore.toFixed(2).replace(".",",")} / 10 điểm</div><p><b>${data.student||"Chưa ghi họ tên"}</b> · Lớp ${data.className||"Chưa ghi"}</p><p>Trắc nghiệm: ${mcScore.toFixed(2)} / 3,00 · Đúng/Sai: ${tfScore.toFixed(2)} / 2,00 · Trả lời ngắn tự động: ${shortScore.toFixed(2)} / 4,00</p>${manual?`<div class="feedback">Câu 5 phần III chưa cộng điểm: giáo viên cần chấm thủ công tối đa 1,00 điểm. Điểm đang hiển thị chưa bao gồm câu này.</div>`:""}<h3>Đối chiếu đáp án</h3>${details.map(d=>`<div class="feedback ${d.ok===true?"correct":d.ok===false?"incorrect":""}"><b>${d.label}</b> · ${d.ok===null?"Chờ giáo viên chấm":d.ok?"Đúng":"Chưa đúng"}${d.earned!==null?` · ${d.earned.toFixed(2)}/${d.max.toFixed(2)} điểm`:""}<br><span class="small">Đáp án: ${d.answer}${d.explain?" · "+d.explain:""}</span></div>`).join("")}<p class="small">Đây là điểm tự động tạm tính. Câu 1 phần III dùng đối chiếu từ khóa nên cần kiểm tra thủ công nếu học sinh trình bày cách viết tương đương.</p><div class="actions"><button class="secondary" onclick="downloadResult()">Tải kết quả JSON</button></div>`;
+result.scrollIntoView({behavior:"smooth"});window.examData={...data,autoScore,details};}
+document.getElementById("submitBtn").addEventListener("click",()=>{if(confirm("Bạn chắc chắn muốn nộp bài? Sau khi nộp sẽ không thể sửa câu trả lời."))submitExam(false)});
+function downloadResult(){let blob=new Blob([JSON.stringify(window.examData||getData(),null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ket-qua-ester-lipid.json";a.click();URL.revokeObjectURL(a.href)}
+document.getElementById("saveBtn").addEventListener("click",()=>{let blob=new Blob([JSON.stringify(getData(),null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bai-lam-ester-lipid.json";a.click();URL.revokeObjectURL(a.href)});
+</script>
+</body></html>
